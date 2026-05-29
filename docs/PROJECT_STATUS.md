@@ -1,7 +1,16 @@
 # Project status
 
-**Last updated:** 2026-05-07 (docs/tooling: guidance budget checker + minimal auto-loaded guidance note)
-**Phase:** Bootstrap complete. The local-first foundation shell is already beyond pure scaffold status: **Slice 1** (persisted shell `activeMode`), **Slice 2** (explicit session lifecycle), **Slice 3** (participation quick capture), **Slice 4** (behavior quick capture), **Slice 5** (JSON export + confirmation-gated full replace import), **Slice 6** (bathroom quick capture: out/back events, Dexie `bathroomEvents`, backup parity), **Slice 7** (session-scoped free-form notes on `SessionRecord.sessionNotes`, `NotesPanel`, local persistence + backup parity), and **Slice 8** (assessments shell MVP: session-scoped check-for-understanding pass/fail capture via Dexie `assessmentEvents`, backup parity; no completion timestamps per `DECISIONS.md` D7) are shipped. **Governance parity lane:** repo-native agent OS (startup checklist, closeout, receipts / handoff, sanity runbook, journal) landed separately — see `docs/ai/` and `docs/WORKFLOWS/`.
+**Last updated:** 2026-05-29 (stabilization: Slice 9 session-history UI/test alignment, strategic repositioning decision)
+**Phase:** Bootstrap complete. The local-first foundation shell is already beyond pure scaffold status: **Slice 1** (persisted shell `activeMode`), **Slice 2** (explicit session lifecycle), **Slice 3** (participation quick capture), **Slice 4** (behavior quick capture), **Slice 5** (JSON export + confirmation-gated full replace import), **Slice 6** (bathroom quick capture: out/back events, Dexie `bathroomEvents`, backup parity), **Slice 7** (session-scoped free-form notes on `SessionRecord.sessionNotes`, `NotesPanel`, local persistence + backup parity), **Slice 8** (assessments shell MVP: session-scoped check-for-understanding pass/fail capture via Dexie `assessmentEvents`, backup parity; no completion timestamps per `DECISIONS.md` D7), and **Slice 9** (view-only closed-session history: "Active now" status chip, "Recent closed sessions" read-only list, active session excluded from history) are shipped. **Governance parity lane:** repo-native agent OS (startup checklist, closeout, receipts / handoff, sanity runbook, journal) landed separately — see `docs/ai/` and `docs/WORKFLOWS/`.
+
+## Current posture (2026-05-29)
+
+- **Repositioning decision documented** — `DECISIONS.md` D15 and `docs/STRATEGIC_POSITIONING.md` record that ClassPulse is the live classroom companion, not GCS, not Lesson Ledger, not OpenClaw.
+- **Broad feature expansion paused** until verification is fully green and GCS/Lesson Ledger export boundaries are explicit.
+- **Verification now green**: `npm run typecheck`, `npm run lint`, `npm run test` (70/70), `npm run build` all pass on this commit.
+- **Slice 9 fixed**: `AppShell` now imports `listClosedSessions`, renders an "Active now" status chip, and shows a read-only "Recent closed sessions" list (`<ul aria-label="Recent closed sessions">`). Active session is excluded from history. No reopen/revive buttons.
+- **LocalBackupPanel warning copy updated**: destructive import confirmation now explicitly mentions assessment rows alongside sessions, settings, participation, behavior, and bathroom rows.
+- **Next safe lane**: define the GCS-safe session summary export contract (docs first, no integration), then re-assess iPad/PWA usability fixes.
 
 ## What exists today
 
