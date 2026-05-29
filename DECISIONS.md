@@ -146,16 +146,6 @@ Use a short heading plus:
 
 ---
 
-## D15 — ClassPulse remains the live classroom companion
-
-**Decision:** ClassPulse is preserved and repositioned as the **live classroom-management / session-pulse companion**. It is not GCS, not Lesson Ledger, and not OpenClaw.
-
-**Why:** GCS should not become a live classroom telemetry app; Lesson Ledger should not become a tap-based classroom-management UI; ClassPulse already has a local-first live-session architecture and should export reviewed summaries rather than raw telemetry by default. Broad feature expansion should stay paused until the current head is green and GCS / Lesson Ledger export boundaries are explicit in the repo.
-
-**Since:** 2026-05-29
-
----
-
 ## D14 — Next bounded backup slice is JSON export + confirmed import replace
 
 **Decision:** The **next bounded implementation slice** for backup/restore ships **JSON export** and **import that replaces** local data after explicit confirmation, with **no merge** logic in v1, as tracked in `docs/SLICE_PLAN.md` (Slice 5).
@@ -163,3 +153,13 @@ Use a short heading plus:
 **Why:** Gives teachers an immediate, inspectable, offline-friendly recovery path while optional Google-connected backup/export (D10) lands later as an adapter without changing the v1 replace semantics for local restore.
 
 **Since:** 2026-04-16
+
+---
+
+## D15 — ClassPulse remains the live classroom companion
+
+**Decision:** ClassPulse is preserved and repositioned as the **live classroom-management / session-pulse companion**. It is not GCS, not Lesson Ledger, and not OpenClaw.
+
+**Why:** GCS should not become a live classroom telemetry app; Lesson Ledger should not become a tap-based classroom-management UI; ClassPulse already has a local-first live-session architecture and should export reviewed summaries rather than raw telemetry by default. Broad feature expansion should stay paused until the current head is green and GCS / Lesson Ledger export boundaries are explicit in the repo.
+
+**Since:** 2026-05-29

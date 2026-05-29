@@ -255,9 +255,9 @@ export function AppShell() {
                 <li key={session.id}>
                   <span className="session-history-title">{session.title}</span>
                   <span className="session-history-meta muted">
-                    <time dateTime={session.startedAt}>{session.startedAt}</time>
+                    <time dateTime={session.startedAt}>{formatDateTime(session.startedAt)}</time>
                     {' — '}
-                    <time dateTime={session.endedAt}>{session.endedAt}</time>
+                    <time dateTime={session.endedAt}>{formatDateTime(session.endedAt)}</time>
                     {' · '}
                     {session.activeMode}
                   </span>
@@ -340,4 +340,17 @@ export function AppShell() {
       />
     </main>
   )
+}
+
+function formatDateTime(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+  } catch {
+    return iso
+  }
 }
