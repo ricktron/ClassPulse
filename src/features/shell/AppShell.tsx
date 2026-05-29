@@ -6,7 +6,7 @@ import type { SessionModeV1 } from '../../domain/modes'
 import { SESSION_MODES_V1 } from '../../domain/modes'
 import type { ParticipationEvent } from '../../domain/participation'
 import type { SessionRecord } from '../../domain/session'
-import { resolveActiveSession } from '../../domain/session'
+import { listClosedSessions, resolveActiveSession } from '../../domain/session'
 import { getDatabase } from '../../db/database'
 import { AssessmentsPanel } from '../assessments/AssessmentsPanel'
 import { BathroomPanel } from '../bathroom/BathroomPanel'
@@ -208,6 +208,7 @@ export function AppShell() {
   }
 
   const active = resolveActiveSession(state.sessions)
+  const closedSessions = listClosedSessions(state.sessions)
 
   return (
     <main className="shell">
@@ -230,6 +231,7 @@ export function AppShell() {
             <p className="muted">
               Active mode: <strong>{active.activeMode}</strong>
             </p>
+            <p className="session-status-chip">Active now</p>
             <button
               type="button"
               onClick={() => void endSession(active.id)}
@@ -243,6 +245,25 @@ export function AppShell() {
             <button type="button" onClick={() => void startSession()}>
               Start session
             </button>
+          </div>
+        )}
+        {closedSessions.length > 0 && (
+          <div className="session-history">
+            <h3>Recent closed sessions</h3>
+            <ul aria-label="Recent closed sessions">
+              {closedSessions.map((session) => (
+                <li key={session.id}>
+                  <span className="session-history-title">{session.title}</span>
+                  <span className="session-history-meta muted">
+                    <time dateTime={session.startedAt}>{session.startedAt}</time>
+                    {' — '}
+                    <time dateTime={session.endedAt}>{session.endedAt}</time>
+                    {' · '}
+                    {session.activeMode}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </section>
