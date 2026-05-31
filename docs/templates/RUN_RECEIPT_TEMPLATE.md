@@ -86,6 +86,23 @@ handoff_path: "docs/ai/AGENT_HANDOFF.md"
 
 <!-- Factual unresolved state only -->
 
+## Guidance Harvest
+
+<!-- Required for meaningful runs. See docs/WORKFLOWS/POST_CHAT_CLOSEOUT.md → Guidance drift / Guidance harvest. Keep terse; write `none` honestly rather than padding. -->
+
+- **Durable lessons:** <!-- or `none` -->
+- **Prompt/process rules Rick repeated:** <!-- or `none` -->
+- **Repo conventions discovered or clarified:** <!-- or `none` -->
+- **Friction future sessions should avoid:** <!-- or `none` -->
+- **Recommended guidance target:** <!-- file/path or `nowhere` -->
+- **Guidance Change Type:** <!-- Tiny clarification | Durable repo rule | Reusable workflow | Deterministic enforcement candidate | Product positioning guidance | Privacy / student-data guidance | PCC / closeout workflow change | KB / custom-instruction-like change | Slice-planning workflow change | n/a -->
+- **Promotion decision:** <!-- Do not promote | Propose only | Apply small patch | Create follow-up slice | Recommend hook/check -->
+- **KB / custom-instruction impact:** <!-- changed | untouched | n/a -->
+- **Product-positioning impact:** <!-- none | describe -->
+- **Privacy / student-data impact:** <!-- none | describe -->
+- **Hook/check candidate:** <!-- none | describe (recommendation only) -->
+- **Guidance Delta:** <!-- exactly one: No guidance change needed | Guidance change proposed, not applied | Guidance change applied | Guidance follow-up slice recommended -->
+
 ## raw_mirror
 
 <!-- Dense run log summary -->

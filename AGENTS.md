@@ -74,7 +74,7 @@ Chat and exported copy/paste prompts must not break on nested markdown fences.
 
 ## Definition of done (slice-level)
 
-Work is done when behavior matches the slice contract, verification commands have been run (with evidence), durable docs/decisions are updated if contracts changed, and `docs/PROJECT_STATUS.md` reflects reality.
+Work is done when behavior matches the slice contract, verification commands have been run (with evidence), durable docs/decisions are updated if contracts changed, `docs/PROJECT_STATUS.md` reflects reality, and a **guidance drift check** has run with a Guidance Delta verdict recorded per [`docs/WORKFLOWS/POST_CHAT_CLOSEOUT.md`](docs/WORKFLOWS/POST_CHAT_CLOSEOUT.md).
 
 **Closeout offer:** When the active chat **appears** to satisfy the definition of done — not after every minor step — the agent should **explicitly offer** following [`docs/WORKFLOWS/POST_CHAT_CLOSEOUT.md`](docs/WORKFLOWS/POST_CHAT_CLOSEOUT.md) so durable placement and handoff can run as intended. Do **not** offer that closeout while required verification, agreed deliverables, or known blockers remain unresolved.
 
